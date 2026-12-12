@@ -1,0 +1,23 @@
+# Copyright (C) 2026 The ArkUI Project
+# SPDX-License-Identifier: Apache-2.0
+
+# TrebleApp stores these switches as 0/1. Apply only explicit choices.
+# Read persistent preferences before class_start core. Avoid attempts to
+# rewrite SurfaceFlinger's read-only configuration after it has started.
+on property:persist.sys.phh.mainkeys=0
+    setprop qemu.hw.mainkeys 0
+
+on property:persist.sys.phh.mainkeys=1
+    setprop qemu.hw.mainkeys 1
+
+on property:persist.sys.phh.enable_sf_gl_backpressure=0
+    setprop debug.sf.enable_gl_backpressure 0
+
+on property:persist.sys.phh.enable_sf_gl_backpressure=1
+    setprop debug.sf.enable_gl_backpressure 1
+
+on early-boot && property:persist.sys.phh.dynamic_fps=0
+    setprop ro.surface_flinger.use_content_detection_for_refresh_rate false
+
+on early-boot && property:persist.sys.phh.dynamic_fps=1
+    setprop ro.surface_flinger.use_content_detection_for_refresh_rate true

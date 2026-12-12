@@ -7,6 +7,7 @@ GSI_FILE_SYSTEM_TYPE := ext4
 
 # Product names retain lineage_gsi_ and _arm64 for upstream GSI rules.
 $(call inherit-product, vendor/lineage/build/target/product/lineage_gsi_arm64.mk)
+$(call inherit-product, vendor/lineage/config/arkui_treble.mk)
 
 PRODUCT_BRAND := ArkUI
 PRODUCT_MANUFACTURER := ArkUI

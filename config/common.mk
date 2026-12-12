@@ -5,6 +5,17 @@ $(call inherit-product-if-exists, vendor/extra/product.mk)
 PRODUCT_SOURCE_ROOT_DIRS += -kernel/platform
 PRODUCT_SOURCE_ROOT_DIRS += -prebuilts/misc/protobuf_vendorcompat
 
+# TrebleDroid's legacy Android.mk files include another NoCutoutOverlay.
+# Use the platform overlay and opt in to the PHH components in arkui_treble.mk.
+PRODUCT_IGNORED_ANDROIDMK_FILES += device/phh/treble/%
+ifeq ($(filter lineage_gsi_arkui_arm64 lineage_gsi_arkui_gms_arm64,$(TARGET_PRODUCT)),)
+PRODUCT_IGNORED_ANDROIDMK_FILES += vendor/hardware_overlay/%
+PRODUCT_SOURCE_ROOT_DIRS += -device/phh/treble/ -packages/apps/QcRilAm/
+ifneq ($(wildcard vendor/interfaces/vendor/huawei/hardware/tp/1.0/Android.bp),)
+PRODUCT_SOURCE_ROOT_DIRS += -vendor/interfaces/
+endif
+endif
+
 # Allow vendor prebuilt repos to exclude themselves from bp scanning
 -include $(sort $(wildcard vendor/*/*/exclude-bp.mk))
 

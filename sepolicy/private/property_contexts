@@ -1,6 +1,8 @@
 # Copyright (C) 2026 The ArkUI Project
 # SPDX-License-Identifier: Apache-2.0
 
+ro.arkui.gsi.phh        u:object_r:build_prop:s0 exact bool
+ro.arkui.gsi.variant    u:object_r:build_prop:s0 exact string
 org.arkui.build.version u:object_r:custom_version_prop:s0 exact string
 org.arkui.releasetype   u:object_r:custom_version_prop:s0 exact string
 org.arkui.channel       u:object_r:custom_version_prop:s0 exact string
