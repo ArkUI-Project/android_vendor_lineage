@@ -32,11 +32,17 @@ PRODUCT_PACKAGES += \
     ArkWheel \
     ArkRecognition \
     ArkAssistant \
+    ViaBrowser \
     AvatarPicker \
     Backgrounds \
     Gallery2 \
     Albums \
     LatinIME
+
+# K60 ships the full-size bilingual offline speech models.
+ifeq ($(TARGET_PRODUCT),lineage_mondrian)
+PRODUCT_PACKAGES += ArkVoice
+endif
 
 ifeq ($(PRODUCT_TYPE), go)
 PRODUCT_PACKAGES += \
