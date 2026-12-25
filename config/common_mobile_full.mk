@@ -35,7 +35,9 @@ PRODUCT_PACKAGES += \
     fonts_customization.xml \
     FontGoogleSansFlexOverlay \
     FontSourceSansProOverlay \
-    FontMonospaceOverlay
+    FontMonospaceOverlay \
+    FontMiSansOverlay \
+    MiSansVF.ttf
 
 # Include Lineage LatinIME dictionaries
 PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/dictionaries
