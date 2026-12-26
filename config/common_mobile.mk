@@ -46,13 +46,10 @@ PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/arkui-cyime
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/lineage/overlay/arkui-cyime
 endif
 
-# K60 ships the full-size bilingual offline speech models.
-ifeq ($(TARGET_PRODUCT),lineage_mondrian)
-PRODUCT_PACKAGES += ArkVoice
-ifneq ($(wildcard packages/apps/Markleaf/Markleaf.apk),)
-PRODUCT_PACKAGES += Markleaf
-endif
-endif
+# All ArkUI products ship the full-size bilingual offline speech models and Ark notes.
+PRODUCT_PACKAGES += \
+    ArkVoice \
+    Markleaf
 
 # An authorized product can explicitly opt in to the proprietary Via prebuilt.
 ifeq ($(WITH_ARKUI_VIA),true)
