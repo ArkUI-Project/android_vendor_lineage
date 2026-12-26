@@ -35,9 +35,13 @@ PRODUCT_PACKAGES += \
     fonts_customization.xml \
     FontGoogleSansFlexOverlay \
     FontSourceSansProOverlay \
-    FontMonospaceOverlay \
-    FontMiSansOverlay \
-    MiSansVF.ttf
+    FontMonospaceOverlay
+
+# Enable only for products with confirmed rights to distribute the MiSans font.
+ifeq ($(WITH_ARKUI_MISANS),true)
+$(call soong_config_set_bool,arkui_fonts,with_misans,true)
+PRODUCT_PACKAGES += FontMiSansOverlay MiSansVF.ttf
+endif
 
 # Include Lineage LatinIME dictionaries
 PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/dictionaries

@@ -32,16 +32,33 @@ PRODUCT_PACKAGES += \
     ArkWheel \
     ArkRecognition \
     ArkAssistant \
-    ViaBrowser \
     AvatarPicker \
     Backgrounds \
     Gallery2 \
     Albums \
     LatinIME
 
+# All ARM64 products shipped by ArkUI use CyIME as their factory keyboard.
+# The upstream APK only includes ARM64 native libraries.
+ifneq ($(filter lineage_gsi_arkui_arm64 lineage_gsi_arkui_gms_arm64 lineage_raphael lineage_sagit lineage_mondrian,$(TARGET_PRODUCT)),)
+PRODUCT_PACKAGES += ArkuiCyIME
+PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/arkui-cyime
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/lineage/overlay/arkui-cyime
+endif
+
 # K60 ships the full-size bilingual offline speech models.
 ifeq ($(TARGET_PRODUCT),lineage_mondrian)
 PRODUCT_PACKAGES += ArkVoice
+ifneq ($(wildcard packages/apps/Markleaf/Markleaf.apk),)
+PRODUCT_PACKAGES += Markleaf
+endif
+endif
+
+# An authorized product can explicitly opt in to the proprietary Via prebuilt.
+ifeq ($(WITH_ARKUI_VIA),true)
+PRODUCT_PACKAGES += ViaBrowser
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/lineage/overlay/arkui-via
+PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/arkui-via
 endif
 
 ifeq ($(PRODUCT_TYPE), go)
