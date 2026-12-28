@@ -1,6 +1,8 @@
 LineageOS
 ===========
 
+[小米 13（fuxi）HyperOS 振动波形提取与导入教程](prebuilt/fuxi-haptics/README.md)
+
 Getting started
 ---------------
 
