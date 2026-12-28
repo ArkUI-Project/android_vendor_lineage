@@ -38,25 +38,10 @@ PRODUCT_PACKAGES += \
     Albums \
     LatinIME
 
-# All ARM64 products shipped by ArkUI use CyIME as their factory keyboard.
-# The upstream APK only includes ARM64 native libraries.
-ifneq ($(filter lineage_gsi_arkui_arm64 lineage_gsi_arkui_gms_arm64 lineage_raphael lineage_sagit lineage_mondrian,$(TARGET_PRODUCT)),)
-PRODUCT_PACKAGES += ArkuiCyIME
-PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/arkui-cyime
-PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/lineage/overlay/arkui-cyime
-endif
-
 # All ArkUI products ship the full-size bilingual offline speech models and Ark notes.
 PRODUCT_PACKAGES += \
     ArkVoice \
     Markleaf
-
-# An authorized product can explicitly opt in to the proprietary Via prebuilt.
-ifeq ($(WITH_ARKUI_VIA),true)
-PRODUCT_PACKAGES += ViaBrowser
-PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/lineage/overlay/arkui-via
-PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/arkui-via
-endif
 
 ifeq ($(PRODUCT_TYPE), go)
 PRODUCT_PACKAGES += \
