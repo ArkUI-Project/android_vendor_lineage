@@ -9,4 +9,9 @@
     <string name="config_defaultContextualSearchKey" translatable="false" />
     <string name="config_defaultContextualSearchEnabled" translatable="false" />
     <string name="config_defaultContextualSearchLegacyEnabled" translatable="false" />
+
+    <!-- ArkUI's setup wizard replaces Google's, which is the only one that can verify the previous
+         account after a reset. Without it Play services must not arm factory reset protection, or a
+         reset phone could not be unlocked again. -->
+    <string name="config_persistentDataPackageName" translatable="false" />
 </resources>
