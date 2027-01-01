@@ -31,9 +31,8 @@ PRODUCT_PACKAGES += \
     zstd
 
 # Fonts
-PRODUCT_PACKAGES += \
-    fonts_customization.xml \
-    FontGoogleSansFlexOverlay
+include vendor/arkui/config/fonts.mk
+PRODUCT_PACKAGES += FontGoogleSansFlexOverlay
 
 # Include Lineage LatinIME dictionaries
 PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/dictionaries
