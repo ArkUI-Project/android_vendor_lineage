@@ -49,7 +49,7 @@ genrule {
 
 prebuilt_media {
     name: "bootanimation.zip",
-    src: ":gen-bootanimation.zip",
+    src: ":gen-arkui-bootanimation.zip",
     product_specific: true,
 }
 
