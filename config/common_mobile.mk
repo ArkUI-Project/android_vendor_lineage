@@ -1,4 +1,5 @@
 # Inherit common mobile Lineage stuff
+include vendor/arkui/config/mobile.mk
 $(call inherit-product, vendor/lineage/config/common.mk)
 
 # Include AOSP audio files
